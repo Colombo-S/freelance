@@ -1,8 +1,8 @@
 // Mesure d'audience Google Analytics, chargée uniquement après accord du visiteur
-// Pour activer : renseigner l'identifiant de mesure (format G-XXXXXXXXXX) ci-dessous.
-// Tant qu'il est vide, aucun bandeau ne s'affiche et rien n'est chargé.
+// Identifiant de mesure de la propriété GA4 clb-webdesign.fr.
+// S'il est vidé, aucun bandeau ne s'affiche et rien n'est chargé.
 (function () {
-    var GA_ID = '';
+    var GA_ID = 'G-TYCRZDJQHQ';
     var CLE = 'clb-consentement';
     var DUREE_JOURS = 180; // le choix est redemandé après 6 mois
 
@@ -38,6 +38,19 @@
         window.gtag('config', GA_ID, { anonymize_ip: true });
     }
 
+    // En cas de refus après un accord : efface les cookies Google Analytics déjà déposés
+    function supprimerCookiesGa() {
+        window['ga-disable-' + GA_ID] = true;
+        var domaines = ['', location.hostname, '.' + location.hostname.replace(/^www\./, '')];
+        document.cookie.split(';').forEach(function (c) {
+            var nom = c.split('=')[0].trim();
+            if (nom.indexOf('_ga') !== 0) return;
+            domaines.forEach(function (d) {
+                document.cookie = nom + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/' + (d ? '; domain=' + d : '');
+            });
+        });
+    }
+
     function afficherBandeau() {
         if (document.getElementById('cookie-banner')) return;
         var b = document.createElement('div');
@@ -59,6 +72,7 @@
         });
         b.querySelector('.cookie-refuser').addEventListener('click', function () {
             enregistrer('non');
+            supprimerCookiesGa();
             b.remove();
         });
     }
