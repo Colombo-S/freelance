@@ -2478,3 +2478,194 @@ footer {
         transition: none;
     }
 }
+
+/* =============================================
+   PAGES LOCALES (création de site par ville)
+   ============================================= */
+.local-section {
+    padding: 70px 30px;
+}
+
+.local-section--alt {
+    background-color: var(--ivoire-mid);
+}
+
+.local-section > * {
+    max-width: 760px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.local-section h2 {
+    font-family: "Playfair Display", serif;
+    font-size: 2rem;
+    font-weight: 500;
+    color: var(--ardoise);
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+.local-section p,
+.local-section li {
+    font-size: 1rem;
+    line-height: 1.75;
+    color: var(--texte-muted);
+}
+
+.local-section ul,
+.local-section ol {
+    padding-left: 22px;
+}
+
+.local-section li {
+    margin-bottom: 8px;
+}
+
+.local-section strong {
+    color: var(--ardoise);
+}
+
+.local-faq-item {
+    border-bottom: 1px solid var(--bordure);
+    padding: 18px 0;
+}
+
+.local-faq-item summary {
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--ardoise);
+    list-style-position: outside;
+}
+
+.local-faq-item p {
+    margin: 12px 0 0;
+}
+
+#presta-hero .hero-cta {
+    margin-top: 28px;
+}
+
+/* Ligne de contexte au-dessus du titre d'accueil */
+.hero-text h1 .hero-eyebrow {
+    display: block;
+    margin-bottom: 14px;
+    color: var(--vert-fonce);
+    line-height: 1.4;
+}
+
+@media (max-width: 768px) {
+    .local-section {
+        padding: 50px 20px;
+    }
+
+    .local-section h2 {
+        font-size: 1.6rem;
+    }
+}
+
+.local-section a.inline-link,
+.inclus-item a.inline-link,
+.about-cta-text a.inline-link {
+    color: var(--vert-fonce);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+/* =============================================
+   BANDEAU COOKIES (mesure d'audience)
+   ============================================= */
+#cookie-banner {
+    position: fixed;
+    left: 20px;
+    right: 20px;
+    bottom: 20px;
+    z-index: 1000;
+    max-width: 560px;
+    margin: 0 auto;
+    padding: 20px 22px;
+    background-color: var(--ardoise);
+    color: var(--ivoire);
+    border-radius: 10px;
+    box-shadow: 0 12px 30px rgba(26, 37, 53, 0.25);
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+#cookie-banner p {
+    margin: 0 0 14px;
+}
+
+#cookie-banner a {
+    color: var(--sauge-light);
+}
+
+.cookie-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+.cookie-actions button {
+    font-family: "Fira Sans", sans-serif;
+    font-size: 0.9rem;
+    font-weight: 500;
+    padding: 10px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    border: 1px solid var(--ivoire);
+}
+
+.cookie-refuser {
+    background: transparent;
+    color: var(--ivoire);
+}
+
+.cookie-accepter {
+    background-color: var(--ivoire);
+    color: var(--ardoise);
+}
+
+/* =============================================
+   PAGE CONTACT : bloc d'information sous la carte
+   ============================================= */
+.contact-main {
+    flex-direction: column;
+    gap: 30px;
+    padding-top: 50px;
+    padding-bottom: 60px;
+}
+
+.contact-info {
+    width: 100%;
+    max-width: 560px;
+    background-color: var(--blanc);
+    border: 1px solid var(--bordure);
+    border-radius: 12px;
+    padding: 30px 32px;
+}
+
+.contact-info h2 {
+    font-family: "Playfair Display", serif;
+    font-size: 1.5rem;
+    font-weight: 500;
+    color: var(--ardoise);
+    margin: 0 0 16px;
+}
+
+.contact-info p,
+.contact-info li {
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: var(--texte-muted);
+}
+
+.contact-info ul {
+    padding-left: 20px;
+    margin: 0 0 16px;
+}
+
+.contact-info a {
+    color: var(--vert-fonce);
+    font-weight: 600;
+}

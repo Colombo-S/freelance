@@ -1,0 +1,81 @@
+// Mesure d'audience Google Analytics, chargée uniquement après accord du visiteur
+// Pour activer : renseigner l'identifiant de mesure (format G-XXXXXXXXXX) ci-dessous.
+// Tant qu'il est vide, aucun bandeau ne s'affiche et rien n'est chargé.
+(function () {
+    var GA_ID = '';
+    var CLE = 'clb-consentement';
+    var DUREE_JOURS = 180; // le choix est redemandé après 6 mois
+
+    if (!GA_ID) return;
+
+    function lireChoix() {
+        try {
+            var c = JSON.parse(localStorage.getItem(CLE));
+            if (!c) return null;
+            if (Date.now() - c.date > DUREE_JOURS * 86400000) return null;
+            return c.valeur;
+        } catch (e) {
+            return null;
+        }
+    }
+
+    function enregistrer(valeur) {
+        try {
+            localStorage.setItem(CLE, JSON.stringify({ valeur: valeur, date: Date.now() }));
+        } catch (e) {}
+    }
+
+    function chargerAnalytics() {
+        if (window.clbGaCharge) return;
+        window.clbGaCharge = true;
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+        document.head.appendChild(s);
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () { window.dataLayer.push(arguments); };
+        window.gtag('js', new Date());
+        window.gtag('config', GA_ID, { anonymize_ip: true });
+    }
+
+    function afficherBandeau() {
+        if (document.getElementById('cookie-banner')) return;
+        var b = document.createElement('div');
+        b.id = 'cookie-banner';
+        b.setAttribute('role', 'dialog');
+        b.setAttribute('aria-label', 'Choix des cookies de mesure d\'audience');
+        b.innerHTML =
+            '<p>J\'utilise Google Analytics pour savoir combien de personnes visitent le site et quelles pages les intéressent. ' +
+            'Ces cookies ne sont déposés qu\'avec votre accord. <a href="./mentions-legales.html#cookies">En savoir plus</a></p>' +
+            '<div class="cookie-actions">' +
+            '<button type="button" class="cookie-refuser">Refuser</button>' +
+            '<button type="button" class="cookie-accepter">Accepter</button>' +
+            '</div>';
+        document.body.appendChild(b);
+        b.querySelector('.cookie-accepter').addEventListener('click', function () {
+            enregistrer('oui');
+            chargerAnalytics();
+            b.remove();
+        });
+        b.querySelector('.cookie-refuser').addEventListener('click', function () {
+            enregistrer('non');
+            b.remove();
+        });
+    }
+
+    // Lien « Gérer les cookies » (pied de page) : rouvre le bandeau
+    document.addEventListener('click', function (e) {
+        var lien = e.target.closest('[data-cookie-reglages]');
+        if (lien) {
+            e.preventDefault();
+            afficherBandeau();
+        }
+    });
+
+    var choix = lireChoix();
+    if (choix === 'oui') {
+        chargerAnalytics();
+    } else if (choix === null) {
+        afficherBandeau();
+    }
+})();
