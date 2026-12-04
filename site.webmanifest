@@ -1,0 +1,19 @@
+{
+  "name": "CLB, Sofiane Colombo",
+  "short_name": "CLB",
+  "icons": [
+    {
+      "src": "/asset/favicon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/asset/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ],
+  "theme_color": "#1A2535",
+  "background_color": "#F7F5F0",
+  "display": "browser"
+}

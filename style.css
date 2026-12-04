@@ -116,8 +116,9 @@ footer {
 }
 
 .footer-logo img {
-    max-height: 90px;
+    height: 160px;
     width: auto;
+    display: block;
 }
 
 .footer-links {
@@ -2135,6 +2136,9 @@ footer {
         padding: 20px;
         gap: 14px;
         text-align: center;
+    }
+    .footer-logo img {
+        height: 130px;
     }
     .about-story-grid {
         grid-template-columns: 1fr;
