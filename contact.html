@@ -32,6 +32,7 @@
     
     <script src="./menu.js" defer></script>
     <script src="./consent.js" defer></script>
+    <script src="./form.js" defer></script>
 </head>
 
 <body class="contact-page-body">
@@ -105,6 +106,74 @@
 
         </div>
 
+        <section class="devis-form" id="devis" aria-labelledby="devis-titre">
+            <h2 id="devis-titre">Demander un devis</h2>
+            <p class="devis-intro">Décrivez votre projet en quelques lignes. Je vous réponds rapidement avec une première estimation ou une proposition d'appel.</p>
+
+            <form action="https://formspree.io/f/mzegbpja" method="POST" novalidate>
+                <input type="hidden" name="_subject" value="Nouvelle demande de devis depuis clb-webdesign.fr">
+                <input type="text" name="_gotcha" class="devis-piege" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+                <div class="devis-ligne">
+                    <div class="devis-champ">
+                        <label for="devis-nom">Nom et prénom <span aria-hidden="true">*</span></label>
+                        <input type="text" id="devis-nom" name="nom" autocomplete="name" placeholder="Ex. : Marie Dupont" required>
+                    </div>
+                    <div class="devis-champ">
+                        <label for="devis-activite">Activité ou entreprise</label>
+                        <input type="text" id="devis-activite" name="activite" autocomplete="organization" placeholder="Ex. : fleuriste à Aubagne">
+                    </div>
+                </div>
+
+                <div class="devis-ligne">
+                    <div class="devis-champ">
+                        <label for="devis-email">E-mail <span aria-hidden="true">*</span></label>
+                        <input type="email" id="devis-email" name="email" autocomplete="email" placeholder="adresse@exemple.fr" required>
+                    </div>
+                    <div class="devis-champ">
+                        <label for="devis-tel">Téléphone</label>
+                        <input type="tel" id="devis-tel" name="telephone" autocomplete="tel" placeholder="06 12 34 56 78">
+                    </div>
+                </div>
+
+                <div class="devis-ligne">
+                    <div class="devis-champ">
+                        <label for="devis-projet">Votre projet <span aria-hidden="true">*</span></label>
+                        <select id="devis-projet" name="projet" required>
+                            <option value="">Choisir</option>
+                            <option value="Site Express (one page)">Site Express (one page), dès 400 €</option>
+                            <option value="Site vitrine complet">Site vitrine complet, dès 1 200 €</option>
+                            <option value="Site e-commerce">Site e-commerce, dès 2 000 €</option>
+                            <option value="Refonte d'un site existant">Refonte d'un site existant</option>
+                            <option value="Identité visuelle / logo">Identité visuelle ou logo</option>
+                            <option value="Rédaction web / référencement">Rédaction web ou référencement</option>
+                            <option value="Autre / je ne sais pas encore">Autre ou je ne sais pas encore</option>
+                        </select>
+                    </div>
+                    <div class="devis-champ">
+                        <label for="devis-delai">Échéance souhaitée</label>
+                        <select id="devis-delai" name="echeance">
+                            <option value="">Choisir</option>
+                            <option value="Dès que possible">Dès que possible</option>
+                            <option value="Dans le mois">Dans le mois</option>
+                            <option value="Dans 1 à 3 mois">Dans 1 à 3 mois</option>
+                            <option value="Pas de date précise">Pas de date précise</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="devis-champ">
+                    <label for="devis-message">Votre message <span aria-hidden="true">*</span></label>
+                    <textarea id="devis-message" name="message" rows="5" required placeholder="Votre activité, ce que le site doit permettre, un site existant ou des exemples que vous aimez..."></textarea>
+                </div>
+
+                <p class="devis-rgpd">Vos informations servent uniquement à répondre à votre demande. Elles ne sont jamais transmises à des tiers à des fins commerciales. <a href="./mentions-legales.html#cookies">En savoir plus</a></p>
+
+                <button type="submit" class="devis-envoyer">Envoyer ma demande</button>
+                <p class="devis-statut" role="status" aria-live="polite"></p>
+            </form>
+        </section>
+
         <section class="contact-info">
             <h2>Comment ça se passe ?</h2>
             <ul>
@@ -112,7 +181,7 @@
                 <li>Je vous envoie ensuite un devis à prix ferme. Acompte de 30 % à la signature, solde à la livraison.</li>
                 <li>J'interviens à Marseille, Aubagne, Gémenos, La Ciotat, Cassis, Roquevaire et Aix-en-Provence, et à distance.</li>
             </ul>
-            <p>Pour aller plus vite, indiquez dans votre message votre activité, le type de site souhaité et votre échéance. Les tarifs sont détaillés sur la page <a href="./prestations.html">Prestations</a>.</p>
+            <p>Vous préférez en parler de vive voix ? Appelez-moi au <a href="tel:+33636569715">06 36 56 97 15</a>. Les tarifs sont détaillés sur la page <a href="./prestations.html">Prestations</a>.</p>
         </section>
 
     </main>

@@ -2669,3 +2669,163 @@ footer {
     color: var(--vert-fonce);
     font-weight: 600;
 }
+
+/* =============================================
+   PAGE CONTACT : formulaire de demande de devis
+   ============================================= */
+.devis-form {
+    width: 100%;
+    max-width: 560px;
+    box-sizing: border-box;
+    background-color: var(--blanc);
+    border: 2px solid var(--sauge);
+    border-radius: 12px;
+    padding: 32px;
+}
+
+.devis-form h2 {
+    font-family: "Playfair Display", serif;
+    font-size: 1.6rem;
+    font-weight: 500;
+    color: var(--ardoise);
+    margin: 0 0 8px;
+}
+
+.devis-intro {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: var(--texte-muted);
+    margin: 0 0 24px;
+}
+
+.devis-ligne {
+    display: flex;
+    gap: 16px;
+}
+
+.devis-ligne .devis-champ {
+    flex: 1;
+    min-width: 0;
+}
+
+.devis-champ {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 16px;
+}
+
+.devis-champ label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--ardoise);
+}
+
+.devis-champ label span {
+    color: var(--vert-fonce);
+}
+
+.devis-champ input,
+.devis-champ select,
+.devis-champ textarea {
+    font-family: "Fira Sans", sans-serif;
+    font-size: 1rem;
+    color: var(--texte);
+    background-color: var(--ivoire);
+    border: 1px solid var(--bordure);
+    border-radius: 8px;
+    padding: 11px 12px;
+    width: 100%;
+    box-sizing: border-box;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.devis-champ textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+.devis-champ input:focus,
+.devis-champ select:focus,
+.devis-champ textarea:focus {
+    outline: none;
+    border-color: var(--vert-fonce);
+    box-shadow: 0 0 0 3px var(--sauge-dim);
+    background-color: var(--blanc);
+}
+
+.devis-champ .champ-erreur {
+    border-color: #B3412E;
+}
+
+.devis-piege {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}
+
+.devis-rgpd {
+    font-size: 0.8rem;
+    line-height: 1.5;
+    color: var(--texte-muted);
+    margin: 4px 0 20px;
+}
+
+.devis-rgpd a {
+    color: var(--vert-fonce);
+}
+
+.devis-envoyer {
+    font-family: "Fira Sans", sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--ivoire);
+    background-color: var(--ardoise);
+    border: 2px solid var(--ardoise);
+    border-radius: 8px;
+    padding: 13px 28px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.devis-envoyer:hover,
+.devis-envoyer:focus-visible {
+    background-color: var(--vert-fonce);
+    border-color: var(--vert-fonce);
+}
+
+.devis-envoyer:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.devis-statut {
+    font-size: 0.95rem;
+    line-height: 1.5;
+    margin: 14px 0 0;
+    min-height: 1px;
+}
+
+.devis-statut.ok {
+    color: var(--vert-fonce);
+    font-weight: 600;
+}
+
+.devis-statut.erreur {
+    color: #B3412E;
+}
+
+@media (max-width: 600px) {
+    .devis-form {
+        padding: 24px 20px;
+    }
+    .devis-ligne {
+        flex-direction: column;
+        gap: 0;
+    }
+    .devis-envoyer {
+        width: 100%;
+    }
+}
