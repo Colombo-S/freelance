@@ -2829,3 +2829,51 @@ footer {
         width: 100%;
     }
 }
+
+/* =============================================
+   PAGE CONTACT : carte à gauche, formulaire à droite (ordinateur)
+   ============================================= */
+.contact-duo {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+}
+
+.contact-info {
+    padding-left: 38px;
+    padding-right: 38px;
+    box-sizing: border-box;
+    max-width: 640px;
+}
+
+/* La carte garde sa largeur sur ordinateur et ne déborde plus sur mobile */
+.contact-duo .business-card {
+    box-sizing: border-box;
+    max-width: 480px;
+}
+
+@media (max-width: 480px) {
+    .contact-duo .business-card {
+        padding: 32px 22px;
+    }
+    .contact-info {
+        padding: 26px 24px;
+    }
+}
+
+@media (min-width: 1024px) {
+    .contact-duo {
+        flex-direction: row;
+        justify-content: center;
+        align-items: center;
+        gap: 48px;
+    }
+    .contact-duo .business-card {
+        flex: 0 0 480px;
+    }
+    .contact-duo .devis-form {
+        flex: 0 1 560px;
+    }
+}
