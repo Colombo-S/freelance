@@ -10,6 +10,30 @@
         statut.className = 'devis-statut ' + classe;
     }
 
+    // Encart de confirmation affiché après un envoi réussi
+    function ouvrirConfirmation() {
+        var d = document.getElementById('devis-confirmation');
+        if (!d) {
+            d = document.createElement('dialog');
+            d.id = 'devis-confirmation';
+            d.setAttribute('aria-labelledby', 'devis-confirmation-titre');
+            d.innerHTML =
+                '<i class="fa-solid fa-circle-check" aria-hidden="true"></i>' +
+                '<p id="devis-confirmation-titre" class="confirmation-titre">Votre demande est bien envoyée.</p>' +
+                '<p>Je vous réponds sous 24 à 48&nbsp;h.<br>À très vite !</p>' +
+                '<button type="button" class="devis-envoyer">Fermer</button>';
+            document.body.appendChild(d);
+            d.querySelector('button').addEventListener('click', function () { d.close(); });
+            d.addEventListener('click', function (e) { if (e.target === d) d.close(); });
+            d.addEventListener('close', function () { bouton.focus(); });
+        }
+        if (typeof d.showModal === 'function') {
+            d.showModal();
+        } else {
+            d.setAttribute('open', '');
+        }
+    }
+
     form.addEventListener('submit', function (e) {
         e.preventDefault();
 
@@ -37,7 +61,8 @@
         }).then(function (r) {
             if (!r.ok) throw new Error('envoi');
             form.reset();
-            afficher('Merci, votre demande est bien envoyée. Je vous réponds très vite.', 'ok');
+            afficher('Votre demande est bien envoyée.', 'ok');
+            ouvrirConfirmation();
             if (window.gtag) window.gtag('event', 'envoi_formulaire', { formulaire: 'devis' });
         }).catch(function () {
             afficher('L\'envoi n\'a pas fonctionné. Vous pouvez m\'écrire à contact@clb-webdesign.fr ou m\'appeler au 06 36 56 97 15.', 'erreur');

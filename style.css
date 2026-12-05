@@ -2877,3 +2877,46 @@ footer {
         flex: 0 1 560px;
     }
 }
+
+/* =============================================
+   PAGE CONTACT : encart de confirmation d'envoi
+   ============================================= */
+#devis-confirmation {
+    max-width: 420px;
+    width: calc(100% - 40px);
+    box-sizing: border-box;
+    padding: 36px 32px 30px;
+    border: 2px solid var(--sauge);
+    border-radius: 15px;
+    background-color: var(--blanc);
+    box-shadow: 10px 10px 0 var(--ivoire-mid);
+    text-align: center;
+    color: var(--texte-muted);
+}
+
+#devis-confirmation::backdrop {
+    background-color: rgba(26, 37, 53, 0.55);
+}
+
+#devis-confirmation .fa-circle-check {
+    font-size: 2.6rem;
+    color: var(--vert-fonce);
+    margin-bottom: 14px;
+}
+
+#devis-confirmation .confirmation-titre {
+    font-family: "Playfair Display", serif;
+    font-size: 1.4rem;
+    color: var(--ardoise);
+    margin: 0 0 10px;
+}
+
+#devis-confirmation p {
+    font-size: 1rem;
+    line-height: 1.6;
+    margin: 0 0 22px;
+}
+
+#devis-confirmation .confirmation-titre + p {
+    margin-bottom: 24px;
+}
