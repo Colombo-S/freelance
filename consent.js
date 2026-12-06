@@ -59,7 +59,7 @@
         b.setAttribute('aria-label', 'Choix des cookies de mesure d\'audience');
         b.innerHTML =
             '<p>J\'utilise Google Analytics pour savoir combien de personnes visitent le site et quelles pages les intéressent. ' +
-            'Ces cookies ne sont déposés qu\'avec votre accord. <a href="./mentions-legales.html#cookies">En savoir plus</a></p>' +
+            'Ces cookies ne sont déposés qu\'avec votre accord. <a href="/mentions-legales#cookies">En savoir plus</a></p>' +
             '<div class="cookie-actions">' +
             '<button type="button" class="cookie-refuser">Refuser</button>' +
             '<button type="button" class="cookie-accepter">Accepter</button>' +
@@ -83,6 +83,27 @@
         if (lien) {
             e.preventDefault();
             afficherBandeau();
+        }
+    });
+
+    // Suivi des contacts (leads) : envoyé à Google Analytics seulement si le visiteur a accepté
+    // clic_telephone, clic_email : liens tel: et mailto:
+    // clic_devis : boutons et liens vers la page Contact (hors menu et pied de page)
+    document.addEventListener('click', function (e) {
+        if (!window.gtag) return;
+        var lien = e.target.closest('a[href]');
+        if (!lien) return;
+        var href = lien.getAttribute('href');
+        var infos = {
+            page: location.pathname,
+            texte: (lien.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 80)
+        };
+        if (href.indexOf('tel:') === 0) {
+            window.gtag('event', 'clic_telephone', infos);
+        } else if (href.indexOf('mailto:') === 0) {
+            window.gtag('event', 'clic_email', infos);
+        } else if (/^\/contact(\.html)?(#.*)?$/.test(href) && !lien.closest('header, .footer-links')) {
+            window.gtag('event', 'clic_devis', infos);
         }
     });
 
