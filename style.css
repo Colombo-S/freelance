@@ -2920,3 +2920,142 @@ footer {
 #devis-confirmation .confirmation-titre + p {
     margin-bottom: 24px;
 }
+
+/* =============================================
+   EN-TÊTE : bouton d'appel (audit du 08/12)
+   ============================================= */
+.header-logo {
+    margin-right: auto;
+}
+
+header nav {
+    order: 2;
+}
+
+.header-call {
+    order: 3;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-left: 28px;
+    padding: 10px 18px;
+    border-radius: 30px;
+    background-color: var(--ardoise);
+    color: var(--ivoire);
+    font-family: "Fira Sans", sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 0.2s ease;
+}
+
+.header-call:hover,
+.header-call:focus-visible {
+    background-color: var(--vert-fonce);
+}
+
+.header-call-icon {
+    color: var(--sauge-light);
+    flex-shrink: 0;
+}
+
+@media (max-width: 1200px) {
+    .header-call {
+        margin-left: 16px;
+        width: 44px;
+        height: 44px;
+        padding: 0;
+        justify-content: center;
+    }
+    .header-call-num {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+    }
+}
+
+@media (max-width: 768px) {
+    .header-call {
+        order: 2;
+        margin-left: 0;
+        margin-right: 6px;
+    }
+    .nav-toggle {
+        order: 3;
+    }
+}
+
+/* =============================================
+   ACCUEIL : sous-titre de l'accroche et FAQ (audit du 08/12)
+   ============================================= */
+.hero-sub {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--vert-fonce);
+    margin: 0 0 18px;
+}
+
+#home-faq {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 70px 24px;
+    text-align: left;
+}
+
+#home-faq .eyebrow {
+    display: block;
+    text-align: center;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--vert-fonce);
+    margin-bottom: 1rem;
+}
+
+#home-faq h2 {
+    font-family: "Playfair Display", serif;
+    font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+    font-weight: 500;
+    color: var(--ardoise);
+    text-align: center;
+    margin: 0 0 28px;
+}
+
+/* Menu sur tablette (769 à 1100 px) : tient sur une ligne avec « Tarifs & prestations » */
+header nav a {
+    white-space: nowrap;
+}
+
+@media (min-width: 769px) and (max-width: 1100px) {
+    header {
+        padding: 0 24px;
+    }
+    .header-logo img {
+        height: 60px;
+        width: auto;
+    }
+    header nav {
+        gap: 18px;
+    }
+    header nav a {
+        font-size: 0.72rem;
+        letter-spacing: 0.05em;
+    }
+    .header-call {
+        margin-left: 14px;
+    }
+}
+
+@media (min-width: 769px) and (max-width: 900px) {
+    .header-logo img {
+        height: 50px;
+    }
+    header nav {
+        gap: 14px;
+    }
+}
