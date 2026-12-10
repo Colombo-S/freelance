@@ -3059,3 +3059,130 @@ header nav a {
         gap: 14px;
     }
 }
+
+/* =============================================
+   BOUTON DE RÉSERVATION (échange de 15 min, Google Agenda)
+   ============================================= */
+.cta-duo {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+}
+
+.rdv-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 15px 30px;
+    border: 2px solid var(--vert-fonce);
+    border-radius: 8px;
+    background-color: transparent;
+    color: var(--vert-fonce);
+    font-family: "Fira Sans", sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.rdv-cta:hover,
+.rdv-cta:focus-visible {
+    background-color: var(--vert-fonce);
+    color: var(--ivoire);
+    transform: translateY(-2px);
+}
+
+.rdv-note {
+    margin: 14px 0 0;
+    font-size: 0.85rem;
+    line-height: 1.5;
+    color: var(--texte-muted);
+}
+
+/* Sur le bloc d'appel à l'action ardoise (pages Prestations, Marseille, Aubagne) */
+#about-cta .rdv-cta {
+    border-color: var(--sauge);
+    color: var(--ivoire);
+}
+
+#about-cta .rdv-cta:hover,
+#about-cta .rdv-cta:focus-visible {
+    background-color: var(--sauge);
+    color: var(--ardoise);
+}
+
+#about-cta .rdv-note {
+    color: var(--sauge-light);
+    margin-top: 18px;
+}
+
+/* Page Contact : deuxième option sous le formulaire de devis */
+.devis-ou {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 26px 0 20px;
+    color: var(--texte-muted);
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+}
+
+.devis-ou::before,
+.devis-ou::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background-color: var(--bordure);
+}
+
+.rdv-option {
+    text-align: center;
+}
+
+.rdv-option-titre {
+    margin: 0 0 14px;
+    font-family: "Playfair Display", serif;
+    font-size: 1.15rem;
+    color: var(--ardoise);
+}
+
+@media (max-width: 600px) {
+    .rdv-cta {
+        width: 100%;
+        justify-content: center;
+        box-sizing: border-box;
+    }
+}
+
+@media (max-width: 600px) {
+    .cta-duo {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .cta-duo .hero-cta,
+    .cta-duo .rdv-cta {
+        display: flex;
+        justify-content: center;
+        width: 100%;
+        box-sizing: border-box;
+        margin: 0;
+    }
+}
+
+/* Lien téléphone lisible sur le bloc ardoise */
+#about-cta .inline-link {
+    color: var(--sauge-light);
+}
+
+@media (max-width: 600px) {
+    .rdv-cta {
+        padding: 15px 14px;
+        font-size: 0.82rem;
+        letter-spacing: 0.03em;
+    }
+}

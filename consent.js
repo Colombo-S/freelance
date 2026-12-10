@@ -89,6 +89,7 @@
     // Suivi des contacts (leads) : envoyé à Google Analytics seulement si le visiteur a accepté
     // clic_telephone, clic_email : liens tel: et mailto:
     // clic_devis : boutons et liens vers la page Contact (hors menu et pied de page)
+    // clic_rdv : boutons « Réserver un échange de 15 min » (page de réservation Google Agenda)
     document.addEventListener('click', function (e) {
         if (!window.gtag) return;
         var lien = e.target.closest('a[href]');
@@ -102,6 +103,8 @@
             window.gtag('event', 'clic_telephone', infos);
         } else if (href.indexOf('mailto:') === 0) {
             window.gtag('event', 'clic_email', infos);
+        } else if (href.indexOf('calendar.app.google') !== -1) {
+            window.gtag('event', 'clic_rdv', infos);
         } else if (/^\/contact(\.html)?(#.*)?$/.test(href) && !lien.closest('header, .footer-links')) {
             window.gtag('event', 'clic_devis', infos);
         }
