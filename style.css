@@ -3327,3 +3327,367 @@ footer.site-footer {
         gap: 8px;
     }
 }
+
+/* =============================================
+   ANIMATIONS (15/12/2026)
+   Classes posées par anim.js. Rien ne bouge si
+   l'appareil demande moins d'animations.
+   ============================================= */
+
+/* En-tête collant qui se compacte */
+body > header {
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    transition: height .35s ease, background-color .35s ease, box-shadow .35s ease;
+    view-transition-name: site-header;
+}
+.header-logo img {
+    transition: height .35s ease;
+}
+body > header.is-compact {
+    height: 66px;
+    background-color: rgba(247, 245, 240, .9);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 8px 24px -18px rgba(26, 37, 53, .45);
+}
+body > header.is-compact .header-logo img {
+    height: 54px;
+}
+@media (max-width: 768px) {
+    body > header.is-compact {
+        height: 60px;
+    }
+    body > header.is-compact .header-logo img {
+        height: 46px;
+    }
+}
+
+/* Apparitions au défilement */
+.rv {
+    opacity: 0;
+    transform: translateY(32px);
+    transition-property: opacity, transform;
+    transition-duration: .8s;
+    transition-timing-function: cubic-bezier(.2, .7, .1, 1);
+}
+.rv.is-in {
+    opacity: 1;
+    transform: none;
+}
+.offre-card.rv.is-in,
+.hub-card.rv.is-in {
+    transition-property: opacity, transform, box-shadow, border-color;
+    transition-duration: .8s, .8s, .3s, .3s;
+}
+
+/* Accueil : le labyrinthe se dessine, le texte monte */
+#home-hero {
+    position: relative;
+}
+.hero-pat {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cpath d='M28 6L50 28L28 50L6 28Z' fill='none' stroke='%233A7A5A' stroke-opacity='.22'/%3E%3C/svg%3E");
+    -webkit-mask: radial-gradient(240px circle at var(--mx, -400px) var(--my, -400px), #000 0, transparent 70%);
+    mask: radial-gradient(240px circle at var(--mx, -400px) var(--my, -400px), #000 0, transparent 70%);
+}
+.hero-text,
+.hero-visual-col {
+    position: relative;
+    z-index: 1;
+}
+.hero-laby {
+    position: absolute;
+    z-index: 0;
+    width: 112%;
+    max-width: 600px;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+}
+.hero-laby path {
+    fill: var(--ivoire-mid);
+    stroke: none;
+}
+.hero-laby .coeur {
+    fill: var(--sauge);
+    opacity: .55;
+}
+.laptop-link,
+.floating-card,
+.hero-below-link {
+    z-index: 1;
+}
+.hero-below-link {
+    position: relative;
+}
+.laptop-link {
+    position: relative;
+}
+.anim .hero-laby path {
+    fill: transparent;
+    stroke: var(--vert-fonce);
+    stroke-width: 3;
+    stroke-dasharray: 3000;
+    stroke-dashoffset: 3000;
+    animation: laby-trace 1.8s cubic-bezier(.6, 0, .2, 1) forwards, laby-fond .8s 1.6s forwards;
+}
+.anim .hero-laby path:nth-child(2) { animation-delay: .25s, 1.75s; }
+.anim .hero-laby path:nth-child(3) { animation-delay: .5s, 1.9s; }
+.anim .hero-laby .coeur {
+    opacity: 1;
+    stroke-dasharray: 400;
+    stroke-dashoffset: 400;
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: laby-trace .7s 1.3s forwards, laby-coeur .8s 2.1s forwards;
+}
+@keyframes laby-trace { to { stroke-dashoffset: 0; } }
+@keyframes laby-fond { to { fill: var(--ivoire-mid); stroke-opacity: 0; } }
+@keyframes laby-coeur {
+    0% { fill: transparent; }
+    60% { fill: var(--sauge); transform: scale(1.25); }
+    100% { fill: var(--sauge); stroke-opacity: 0; transform: scale(1); opacity: .55; }
+}
+.anim .hero-text > * {
+    opacity: 0;
+    transform: translateY(26px);
+    animation: hero-monte .9s cubic-bezier(.2, .7, .1, 1) forwards;
+}
+.anim .hero-text > :nth-child(2) { animation-delay: .15s; }
+.anim .hero-text > :nth-child(3) { animation-delay: .3s; }
+.anim .hero-text > :nth-child(4) { animation-delay: .45s; }
+.anim .hero-visual-col {
+    opacity: 0;
+    animation: hero-fondu 1s .9s forwards;
+}
+@keyframes hero-monte { to { opacity: 1; transform: none; } }
+@keyframes hero-fondu { to { opacity: 1; } }
+
+/* Méthode : le logo raconte les 3 étapes */
+.method-scroll {
+    max-width: 1100px;
+    margin: 50px auto 0;
+}
+.method-laby svg {
+    display: block;
+    width: 100%;
+}
+.method-laby path {
+    fill: var(--ivoire);
+    transition: fill .5s ease;
+}
+.method-laby path.coeur {
+    fill: var(--sauge);
+}
+.method-scroll .value-item--coeur i {
+    color: var(--sauge);
+}
+@media (min-width: 900px) {
+    .method-scroll {
+        display: grid;
+        grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+        gap: 70px;
+        align-items: start;
+        text-align: left;
+    }
+    .method-laby {
+        position: sticky;
+        top: calc(var(--hh, 90px) + 8vh);
+        max-width: 360px;
+        margin: 0 auto;
+        padding: 30px 0;
+    }
+    .method-scroll .values-grid {
+        grid-template-columns: 1fr;
+        margin: 0;
+        gap: 0;
+    }
+    .method-scroll .value-item {
+        text-align: left;
+        padding: 40px 0;
+    }
+    .method-scroll .value-item h3 {
+        font-size: 1.6rem;
+    }
+    .method-scroll .value-item p {
+        font-size: 1rem;
+        max-width: 46ch;
+    }
+    .method-anim .method-scroll .value-item {
+        min-height: 52vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        opacity: .3;
+        transition: opacity .5s ease;
+    }
+    .method-anim .method-scroll .value-item.is-on {
+        opacity: 1;
+    }
+}
+@media (max-width: 899px) {
+    .method-laby {
+        position: sticky;
+        top: var(--hh, 72px);
+        z-index: 2;
+        display: flex;
+        justify-content: center;
+        padding: 12px 0;
+        margin: 0 -30px;
+        background-color: var(--ardoise);
+    }
+    .method-laby svg {
+        width: 84px;
+    }
+}
+.method-anim .method-laby path {
+    fill: rgba(247, 245, 240, .12);
+}
+.method-anim .method-laby path.is-on {
+    fill: var(--ivoire);
+}
+.method-anim .method-laby path.coeur.is-on {
+    fill: var(--sauge);
+}
+
+/* Réalisations : rideau, inclinaison, galerie qui glisse */
+.hub-card {
+    transform-style: preserve-3d;
+    will-change: transform;
+}
+.hub-card.rv .hub-card-media {
+    clip-path: inset(0 0 100% 0);
+    transition: clip-path 1s cubic-bezier(.7, 0, .2, 1) .15s;
+}
+.hub-card.rv.is-in .hub-card-media {
+    clip-path: inset(0);
+}
+.hub-nav {
+    display: none;
+    justify-content: flex-end;
+    gap: 8px;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 30px;
+}
+.hub-nav button {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid var(--bordure);
+    background: var(--blanc);
+    color: var(--ardoise);
+    font-size: 1rem;
+    cursor: pointer;
+    transition: border-color .3s ease;
+}
+.hub-nav button:hover,
+.hub-nav button:focus-visible {
+    border-color: var(--sauge);
+}
+@media (max-width: 1000px) {
+    .hub-nav {
+        display: flex;
+    }
+    #hub-grid {
+        grid-template-columns: none;
+        grid-auto-flow: column;
+        grid-auto-columns: min(82%, 380px);
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scroll-padding: 0 24px;
+        padding: 16px 24px 70px;
+        scrollbar-width: thin;
+    }
+    .hub-card {
+        scroll-snap-align: start;
+    }
+}
+
+/* Boutons : remplissage au survol, mouvement magnétique */
+.hero-cta,
+.offre-btn--primary {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    transition: transform .25s ease-out, color .35s ease, background-color .35s ease, border-color .35s ease;
+}
+.hero-cta::before,
+.offre-btn--primary::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-color: var(--fill, var(--ardoise));
+    transform: translateY(101%);
+    transition: transform .45s cubic-bezier(.7, 0, .2, 1);
+}
+.hero-cta:hover::before,
+.hero-cta:focus-visible::before,
+.offre-btn--primary:hover::before,
+.offre-btn--primary:focus-visible::before {
+    transform: none;
+}
+.hero-cta:hover,
+.offre-btn--primary:hover {
+    color: var(--ivoire);
+    background-color: var(--sauge);
+}
+#about-cta .hero-cta,
+.offre-card--featured .offre-btn--primary {
+    --fill: var(--sauge-light);
+}
+#about-cta .hero-cta:hover,
+.offre-card--featured .offre-btn--primary:hover {
+    background-color: var(--sauge);
+    color: var(--ardoise);
+}
+
+/* Liens soulignés en glissé */
+.offre-contact a,
+.presta-body a.inline-link,
+.local-section a.inline-link,
+.inclus-item a.inline-link,
+.about-cta-text a.inline-link {
+    background: linear-gradient(currentColor, currentColor) 0 100% / 0 2px no-repeat;
+    transition: background-size .4s ease, color .3s ease;
+}
+.offre-contact a:hover,
+.presta-body a.inline-link:hover,
+.local-section a.inline-link:hover,
+.inclus-item a.inline-link:hover,
+.about-cta-text a.inline-link:hover {
+    background-size: 100% 2px;
+}
+
+/* Fondu entre les pages (navigateurs récents) */
+@media (prefers-reduced-motion: no-preference) {
+    @view-transition {
+        navigation: auto;
+    }
+    ::view-transition-old(root) {
+        animation: vt-sort .22s ease both;
+    }
+    ::view-transition-new(root) {
+        animation: vt-entre .4s ease both;
+    }
+}
+@keyframes vt-sort { to { opacity: 0; } }
+@keyframes vt-entre { from { opacity: 0; transform: translateY(10px); } }
+
+/* Moins d'animations demandées : tout reste en place */
+@media (prefers-reduced-motion: reduce) {
+    body > header,
+    .header-logo img,
+    .hero-cta,
+    .offre-btn--primary,
+    .hero-cta::before,
+    .offre-btn--primary::before {
+        transition: none;
+    }
+}

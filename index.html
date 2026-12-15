@@ -31,6 +31,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <script src="./menu.js" defer></script>
+    <script src="./anim.js" defer></script>
     <script src="./consent.js" defer></script>
     <script type="application/ld+json">
 {
@@ -174,6 +175,7 @@
       ]
     }
     </script>
+    <script>if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('anim');}</script>
 </head>
 
 <body>
@@ -201,6 +203,7 @@
 
     <main>
     <section id="home-hero">
+        <div class="hero-pat" aria-hidden="true"></div>
         <div class="hero-text">
             <h1><span class="hero-eyebrow">Création de sites web à Marseille</span>Un site clair qui donne envie de vous appeler.</h1>
             <p class="hero-sub">Pour les artisans, commerces et indépendants, à partir de 400&nbsp;€.</p>
@@ -218,6 +221,12 @@
 
          <div class="hero-visual-col">
     <div class="hero-visual">
+        <svg class="hero-laby" viewBox="0 910.39 850.4 850.4" aria-hidden="true" focusable="false">
+            <path d="M425.2,1760.79l425.19-425.2-307.52-307.53-31.34,34.02,273.51,273.51-359.84,359.85M425.2,910.39L0,1335.59l307.53,307.53,31.33-34.02-273.51-273.51,359.85-359.85"/>
+            <path d="M425.2,1577.77l-242.18-242.18,181.73-181.72-32.73-32.63-214.35,214.35,307.53,307.53M425.2,1093.41l242.17,242.18-181.72,181.73,32.72,32.63,214.36-214.36-307.53-307.53"/>
+            <path d="M425.2,1525.45l189.86-189.86-122.57-122.66-32.72,32.72,89.94,89.94-124.51,124.51M425.2,1145.73l-189.86,189.86,122.56,122.66,32.73-32.72-89.94-89.94,124.51-124.51"/>
+            <path class="coeur" d="M425.2,1264.72l70.86,70.87-70.86,70.87-70.87-70.87L425.2,1264.72Z"/>
+        </svg>
         <a href="/travail" class="laptop-link" aria-label="Voir mes réalisations">
             <div class="laptop-mockup">
                 <div class="laptop-screen">
@@ -252,25 +261,40 @@
                 </p>
         
 
+        <div class="method-scroll">
+            <div class="method-laby" aria-hidden="true">
+                <svg viewBox="0 910.39 850.4 850.4" aria-hidden="true" focusable="false">
+                    <path data-s="1" d="M425.2,1760.79l425.19-425.2-307.52-307.53-31.34,34.02,273.51,273.51-359.84,359.85M425.2,910.39L0,1335.59l307.53,307.53,31.33-34.02-273.51-273.51,359.85-359.85"/>
+                    <path data-s="2" d="M425.2,1577.77l-242.18-242.18,181.73-181.72-32.73-32.63-214.35,214.35,307.53,307.53M425.2,1093.41l242.17,242.18-181.72,181.73,32.72,32.63,214.36-214.36-307.53-307.53"/>
+                    <path data-s="3" d="M425.2,1525.45l189.86-189.86-122.57-122.66-32.72,32.72,89.94,89.94-124.51,124.51M425.2,1145.73l-189.86,189.86,122.56,122.66,32.73-32.72-89.94-89.94,124.51-124.51"/>
+                    <path class="coeur" data-s="4" d="M425.2,1264.72l70.86,70.87-70.86,70.87-70.87-70.87L425.2,1264.72Z"/>
+                </svg>
+            </div>
         <div class="values-grid">
-            <div class="value-item">
+            <div class="value-item" data-s="1">
                 <i class="fa-solid fa-pen-nib"></i>
                     <h3>Craft : Façonner l'identité</h3>
                         <p>Je conçois une identité qui vous ressemble : recherche, moodboard, direction
                 artistique, jusqu'au moindre détail visuel. C'est la matière première de tout le reste.</p>
             </div>
-            <div class="value-item">
+            <div class="value-item" data-s="2">
                 <i class="fa-solid fa-link"></i>
                     <h3>Link : Connecter aux utilisateurs</h3>
                         <p>Je relie cette identité à vos utilisateurs : architecture, parcours, prototypes
                 testés, pour une expérience qui coule de source.</p>
             </div>
-            <div class="value-item">
+            <div class="value-item" data-s="3">
                 <i class="fa-solid fa-hammer"></i>
                     <h3>Build : Construire le site</h3>
                         <p>Je construis le résultat concret : développement, intégration et mise en ligne. Un
             site prêt à l'emploi que vous pouvez montrer à vos clients, pas juste une maquette.</p>
             </div>
+            <div class="value-item value-item--coeur" data-s="4">
+                <i class="fa-solid fa-heart"></i>
+                    <h3>Au centre : votre site</h3>
+                        <p>Le cœur du logo réunit les trois étapes. C'est le résultat du travail : un site qui vous ressemble. C'est aussi ce que j'apporte en plus de la technique et des bonnes pratiques : mon regard et mon expertise.</p>
+            </div>
+        </div>
         </div>
     </section>
 
