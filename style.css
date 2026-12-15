@@ -3691,3 +3691,132 @@ body > header.is-compact .header-logo img {
         transition: none;
     }
 }
+
+/* =============================================
+   PRISE DE RENDEZ-VOUS DANS LE SITE (15/12/2026)
+   Fenêtre ouverte par rdv.js, agenda Google intégré
+   ============================================= */
+html.rdv-ouvert {
+    overflow: hidden;
+}
+.rdv-modal {
+    width: min(760px, calc(100% - 32px));
+    height: min(820px, calc(100dvh - 48px));
+    max-width: none;
+    max-height: none;
+    margin: auto;
+    padding: 0;
+    border: 0;
+    border-radius: 16px;
+    background-color: var(--ivoire);
+    color: var(--ardoise);
+    box-shadow: 0 30px 80px rgba(26, 37, 53, .45);
+    overflow: hidden;
+}
+.rdv-modal[open] {
+    display: flex;
+    flex-direction: column;
+    animation: rdv-entre .35s cubic-bezier(.2, .7, .1, 1);
+}
+.rdv-modal::backdrop {
+    background-color: rgba(26, 37, 53, .6);
+    -webkit-backdrop-filter: blur(3px);
+    backdrop-filter: blur(3px);
+}
+@keyframes rdv-entre {
+    from { opacity: 0; transform: translateY(24px) scale(.98); }
+}
+.rdv-modal-tete {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 18px 16px 24px;
+    background-color: var(--ardoise);
+    color: var(--ivoire);
+}
+.rdv-modal-titre {
+    margin: 0;
+    font-family: "Playfair Display", serif;
+    font-size: 1.3rem;
+    line-height: 1.2;
+}
+.rdv-modal-sous {
+    margin: 4px 0 0;
+    font-family: "Fira Sans", sans-serif;
+    font-size: .85rem;
+    color: var(--sauge-light);
+}
+.rdv-modal-fermer {
+    flex: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid rgba(247, 245, 240, .3);
+    background: transparent;
+    color: var(--ivoire);
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: background-color .25s ease, border-color .25s ease, color .25s ease;
+}
+.rdv-modal-fermer:hover,
+.rdv-modal-fermer:focus-visible {
+    background-color: var(--sauge);
+    border-color: var(--sauge);
+    color: var(--ardoise);
+}
+.rdv-modal-corps {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    background-color: var(--blanc);
+}
+.rdv-modal-corps iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    opacity: 0;
+    transition: opacity .4s ease;
+}
+.rdv-modal-corps.is-pret iframe {
+    opacity: 1;
+}
+.rdv-modal-charge {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    font-family: "Fira Sans", sans-serif;
+    color: var(--texte-muted);
+}
+.rdv-modal-pied {
+    margin: 0;
+    padding: 10px 20px;
+    font-family: "Fira Sans", sans-serif;
+    font-size: .78rem;
+    color: var(--texte-muted);
+    border-top: 1px solid var(--bordure);
+    text-align: center;
+}
+.rdv-modal-pied a {
+    color: var(--vert-fonce);
+}
+@media (max-width: 600px) {
+    .rdv-modal {
+        width: 100%;
+        height: 100dvh;
+        border-radius: 0;
+    }
+    .rdv-modal-titre {
+        font-size: 1.1rem;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .rdv-modal[open] {
+        animation: none;
+    }
+}
