@@ -3820,3 +3820,34 @@ html.rdv-ouvert {
         animation: none;
     }
 }
+
+
+/* =============================================
+   ACCUEIL : accroche « Être trouvé. Et être choisi. » (18/12/2026)
+   ============================================= */
+.hero-text h1 .hero-accent {
+    display: block;
+    color: var(--vert-fonce);
+}
+.hero-text h1 {
+    text-wrap: balance;
+}
+.hero-sub {
+    font-size: 1.15rem;
+    font-weight: 500;
+    line-height: 1.55;
+    color: var(--ardoise);
+    max-width: 25em;
+    text-wrap: pretty;
+}
+.hero-sub .hero-cible {
+    display: block;
+    margin-top: 8px;
+    font-weight: 600;
+    color: var(--vert-fonce);
+}
+/* Si l'accroche passe un jour sur fond sombre : sauge */
+.dark .hero-text h1 .hero-accent,
+.hero-sombre .hero-text h1 .hero-accent {
+    color: var(--sauge);
+}
