@@ -3885,3 +3885,146 @@ html.rdv-ouvert {
     font-size: 1.8rem;
     color: var(--ivoire);
 }
+
+/* =============================================
+   MENU : SOUS-MENU « SERVICES » (20/12/2026)
+   ============================================= */
+.nav-services {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.nav-sous-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-family: "Fira Sans", sans-serif;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: var(--texte-muted);
+    transition: color 0.3s ease;
+}
+
+.nav-sous-btn i {
+    font-size: 0.6rem;
+    transition: transform 0.2s ease;
+}
+
+.nav-sous-btn:hover,
+.nav-services.is-open .nav-sous-btn {
+    color: var(--ardoise);
+}
+
+.nav-sous-btn:focus-visible {
+    outline: 2px solid var(--vert-fonce);
+    outline-offset: 4px;
+}
+
+.nav-sous {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: -18px;
+    z-index: 120;
+    min-width: 200px;
+    padding-top: 14px;
+}
+
+.nav-sous::before {
+    content: '';
+    position: absolute;
+    inset: 14px 0 0 0;
+    background-color: var(--ivoire);
+    border: 1px solid var(--bordure);
+    border-radius: 10px;
+    box-shadow: 0 12px 24px rgba(26, 37, 53, 0.12);
+}
+
+header nav .nav-sous a {
+    position: relative;
+    display: block;
+    padding: 12px 18px;
+    text-transform: none;
+    letter-spacing: 0.02em;
+    font-size: 0.9rem;
+    color: var(--ardoise);
+}
+
+header nav .nav-sous a::after {
+    display: none;
+}
+
+header nav .nav-sous a:hover,
+header nav .nav-sous a:focus-visible {
+    color: var(--vert-fonce);
+}
+
+.nav-services:hover .nav-sous,
+.nav-services:focus-within .nav-sous,
+.nav-services.is-open .nav-sous {
+    display: block;
+}
+
+.nav-services:hover .nav-sous-btn i,
+.nav-services.is-open .nav-sous-btn i {
+    transform: rotate(180deg);
+}
+
+@media (min-width: 769px) and (max-width: 1100px) {
+    .nav-sous-btn {
+        font-size: 0.72rem;
+        letter-spacing: 0.05em;
+    }
+}
+
+@media (max-width: 768px) {
+    .nav-services {
+        display: block;
+        border-bottom: 1px solid var(--bordure);
+    }
+    .nav-sous-btn {
+        width: 100%;
+        justify-content: space-between;
+        padding: 16px 0;
+        font-size: 0.85rem;
+        text-align: left;
+    }
+    .nav-services:hover .nav-sous {
+        display: none;
+    }
+    .nav-services.is-open .nav-sous,
+    .nav-services:focus-within.is-open .nav-sous {
+        display: block;
+    }
+    .nav-services:focus-within:not(.is-open) .nav-sous {
+        display: none;
+    }
+    .nav-services:hover:not(.is-open) .nav-sous-btn i {
+        transform: none;
+    }
+    .nav-sous {
+        position: static;
+        min-width: 0;
+        padding: 0 0 10px 16px;
+    }
+    .nav-sous::before {
+        display: none;
+    }
+    header nav .nav-sous a {
+        padding: 10px 0;
+        border-bottom: none;
+        font-size: 0.9rem;
+    }
+}
+
+#presta-hero h1 {
+    text-wrap: balance;
+}

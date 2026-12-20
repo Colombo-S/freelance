@@ -50,3 +50,36 @@
         if (window.innerWidth > 768) fermer();
     });
 })();
+
+// Sous-menu « Services » : s'ouvre au survol (ordinateur), au clic et au clavier
+(function () {
+    var bloc = document.querySelector('.nav-services');
+    if (!bloc) return;
+    var bouton = bloc.querySelector('.nav-sous-btn');
+
+    function fermer() {
+        bloc.classList.remove('is-open');
+        bouton.setAttribute('aria-expanded', 'false');
+    }
+
+    bouton.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var ouvert = bloc.classList.toggle('is-open');
+        bouton.setAttribute('aria-expanded', ouvert ? 'true' : 'false');
+    });
+
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && bloc.classList.contains('is-open')) {
+            fermer();
+            bouton.focus();
+        }
+    });
+
+    document.addEventListener('click', function (e) {
+        if (!bloc.contains(e.target)) fermer();
+    });
+
+    bloc.addEventListener('focusout', function (e) {
+        if (!bloc.contains(e.relatedTarget)) fermer();
+    });
+})();
