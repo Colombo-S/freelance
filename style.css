@@ -3851,3 +3851,37 @@ html.rdv-ouvert {
 .hero-sombre .hero-text h1 .hero-accent {
     color: var(--sauge);
 }
+
+/* =============================================
+   TITRES « MOT-CLÉ : BÉNÉFICE » (20/12/2026)
+   ============================================= */
+.titre-suite {
+    display: block;
+    font-size: 0.6em;
+    line-height: 1.35;
+    color: var(--vert-fonce);
+    margin-top: 0.35em;
+    text-wrap: balance;
+}
+
+#home-method .titre-suite {
+    color: var(--sauge);
+}
+
+.contact-titre {
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    color: var(--ardoise);
+    text-align: center;
+    line-height: 1.2;
+    margin: 0;
+    max-width: 22ch;
+    text-wrap: balance;
+}
+
+.card-header .card-name {
+    margin: 0;
+    font-family: "Playfair Display", serif;
+    font-weight: 500;
+    font-size: 1.8rem;
+    color: var(--ivoire);
+}
