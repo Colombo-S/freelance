@@ -4051,3 +4051,249 @@ header nav .nav-sous a:focus-visible {
     margin-left: auto;
     margin-right: auto;
 }
+
+/* =============================================
+   HAUT DES PAGES SERVICES ET TARIFS (24/12/2026)
+   PC : texte à gauche, illustration à droite.
+   Mobile : illustration masquée, symbole CLB en filigrane, repères en pastilles.
+   ============================================= */
+#presta-hero.hero-split {
+    max-width: 1180px;
+    display: grid;
+    grid-template-columns: 1.05fr .95fr;
+    gap: 60px;
+    align-items: center;
+    text-align: left;
+    padding: 70px 40px;
+    position: relative;
+}
+.hero-split .intro-divider { margin-left: 0; }
+.hero-split .presta-lead { margin-left: 0; }
+.hero-split .presta-anchors { justify-content: flex-start; }
+.hero-reperes { display: none; }
+
+.hero-illu {
+    position: relative;
+    height: 380px;
+    --l: #EEEAE2;
+}
+.hero-illu .l { display: block; height: 9px; border-radius: 5px; background: var(--l); margin: 0 0 9px; }
+.hero-illu .l.light { background: #F7F5F0; }
+.hero-illu .l.sage { background: #7EB89A; }
+.hero-illu .l.dark { background: #1A2535; }
+.hero-illu .l.big { height: 15px; }
+.hero-illu .l.mid { height: 12px; }
+.hero-illu .w100 { width: 100%; } .hero-illu .w90 { width: 90%; } .hero-illu .w80 { width: 80%; }
+.hero-illu .w70 { width: 70%; } .hero-illu .w60 { width: 60%; } .hero-illu .w50 { width: 50%; } .hero-illu .w40 { width: 40%; }
+.hero-illu .btn { display: block; width: 96px; height: 20px; border-radius: 6px; background: #7EB89A; margin-top: 14px; }
+.hero-illu .btn.green { background: #3A7A5A; }
+
+/* Navigateur */
+.hi-browser { position: absolute; left: 0; right: 30px; top: 20px; background: #fff; border-radius: 14px; box-shadow: 0 30px 60px rgba(26,37,53,.18); overflow: hidden; }
+.hi-bar { height: 30px; background: #EEEAE2; display: flex; gap: 6px; align-items: center; padding: 0 12px; }
+.hi-bar i { width: 9px; height: 9px; border-radius: 50%; background: #DDD8CC; }
+.hi-body { padding: 16px; }
+.hi-nav { height: 10px; border-radius: 4px; background: linear-gradient(90deg, #1A2535 0 18%, transparent 18% 50%, #DDD8CC 50% 58%, transparent 58% 62%, #DDD8CC 62% 70%, transparent 70% 74%, #DDD8CC 74% 82%, transparent 82% 86%, #3A7A5A 86%); }
+.hi-hero { background: #1A2535; border-radius: 10px; margin-top: 16px; padding: 26px 22px; }
+.hi-cards3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 14px; }
+.hi-cards3 span { height: 70px; background: #EEEAE2; border-radius: 8px; }
+.hi-pages { position: absolute; right: 0; bottom: 0; display: flex; flex-direction: column; gap: 7px; background: #1A2535; padding: 14px 16px; border-radius: 12px; box-shadow: 0 20px 40px rgba(26,37,53,.25); }
+.hi-pages span { font-size: .8rem; color: #F7F5F0; display: flex; align-items: center; gap: 8px; }
+.hi-pages span::before { content: ""; width: 7px; height: 7px; background: #7EB89A; transform: rotate(45deg); }
+
+/* Produits */
+.hi-prods { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 16px; }
+.hi-prods div { border: 1px solid #EEEAE2; border-radius: 10px; padding: 8px; }
+.hi-prods .img { display: block; aspect-ratio: 1; border-radius: 7px; background: #EEEAE2; margin-bottom: 10px; }
+.hi-prods .img.i2 { background: #A8D4BC; } .hi-prods .img.i3 { background: #DDD8CC; }
+.hi-prods .price { display: block; width: 44%; height: 12px; border-radius: 5px; background: #3A7A5A; }
+
+/* Téléphone */
+.hi-phone { position: absolute; left: 50%; top: 0; transform: translateX(-60%); width: 210px; height: 380px; background: #1A2535; border-radius: 34px; padding: 34px 12px 12px; box-shadow: 0 30px 60px rgba(26,37,53,.25); display: flex; flex-direction: column; gap: 8px; overflow: hidden; }
+.hi-notch { position: absolute; top: 12px; left: 50%; transform: translateX(-50%); width: 60px; height: 10px; border-radius: 5px; background: #243345; }
+.hi-sec { background: #F7F5F0; border-radius: 10px; padding: 12px; }
+.hi-sec.hi-dark { background: #243345; }
+.hi-sec.hi-row { display: flex; gap: 6px; }
+.hi-sec .box { flex: 1; height: 34px; border-radius: 6px; background: #EEEAE2; }
+.hi-sec .tag { display: inline-block; font-size: .62rem; font-weight: 600; color: #1A2535; background: #A8D4BC; border-radius: 10px; padding: 3px 7px; margin: 0 3px 4px 0; }
+.hi-call { margin-top: auto; background: #3A7A5A; color: #fff; font-weight: 600; font-size: .85rem; text-align: center; border-radius: 10px; padding: 11px; }
+
+/* Badges et pastilles flottantes */
+.hi-badge { position: absolute; background: #fff; border-radius: 14px; padding: 12px 16px 12px 52px; box-shadow: 0 20px 40px rgba(26,37,53,.16); min-width: 150px; }
+.hi-badge .ico { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); width: 30px; height: 30px; border-radius: 9px; background: #EEEAE2; color: #3A7A5A; display: flex; align-items: center; justify-content: center; font-size: 16px; }
+.hi-badge b { display: block; font-family: "Playfair Display", serif; font-weight: 500; font-size: 1.05rem; color: #1A2535; }
+.hi-badge small { font-size: .75rem; color: #5A6A7A; }
+.hi-b1 { right: 0; bottom: 40px; }
+.hi-b2 { right: 0; bottom: 10px; }
+.hi-chip { position: absolute; font-size: .8rem; font-weight: 600; color: #F7F5F0; background: #1A2535; border-radius: 18px; padding: 8px 14px; box-shadow: 0 14px 30px rgba(26,37,53,.2); }
+.hi-c1 { left: 0; top: 60px; }
+.hi-c2 { left: -10px; bottom: 30px; }
+.hi-c3 { right: 10px; bottom: 0; }
+
+/* Identité */
+.hi-board { position: absolute; inset: 10px 20px 40px 0; display: grid; grid-template-columns: 1.2fr 1fr; grid-template-rows: 1fr 1fr; gap: 14px; }
+.hi-board > div { background: #fff; border-radius: 14px; box-shadow: 0 18px 40px rgba(26,37,53,.12); padding: 18px; }
+.hi-logo { grid-row: span 2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; }
+.hi-logo svg { width: 110px; }
+.hi-logo .l { margin: 0 auto; }
+.hi-swatches { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.hi-swatches span { border-radius: 8px; }
+.hi-type b { display: block; font-family: "Playfair Display", serif; font-weight: 500; font-size: 2.6rem; line-height: 1; color: #1A2535; margin-bottom: 12px; }
+
+/* Recherche */
+.hi-search { position: absolute; left: 0; right: 20px; top: 10px; height: 48px; background: #fff; border-radius: 24px; box-shadow: 0 14px 30px rgba(26,37,53,.12); display: flex; align-items: center; gap: 12px; padding: 0 20px; font-size: .95rem; color: #5A6A7A; }
+.hi-search .q { color: #3A7A5A; }
+.hi-res { position: absolute; left: 20px; right: 40px; background: #fff; border-radius: 12px; padding: 14px 16px; opacity: .55; top: 82px; }
+.hi-res.hi-r3 { top: 300px; }
+.hi-res.hi-top { opacity: 1; top: 160px; left: 0; right: 10px; padding: 18px 18px 16px 44px; box-shadow: 0 26px 50px rgba(26,37,53,.2); outline: 3px solid #7EB89A; outline-offset: 4px; }
+.hi-res .pin { position: absolute; left: 16px; top: 18px; color: #3A7A5A; font-size: .9rem; }
+.hi-acts { display: flex; gap: 6px; margin-top: 12px; }
+.hi-acts i { font-style: normal; font-size: .7rem; font-weight: 600; border: 1px solid #DDD8CC; border-radius: 12px; padding: 4px 9px; color: #1A2535; }
+.hi-acts i.g { background: #3A7A5A; border-color: #3A7A5A; color: #fff; }
+
+/* Document */
+.hi-doc { position: absolute; left: 20px; right: 70px; top: 0; bottom: 10px; background: #fff; border-radius: 14px; box-shadow: 0 30px 60px rgba(26,37,53,.16); padding: 26px 28px; }
+.hi-doc .hi-h { display: inline-block; font-size: .62rem; font-weight: 600; letter-spacing: .08em; color: #3A7A5A; background: #EEEAE2; border-radius: 6px; padding: 2px 6px; margin: 8px 0 6px; }
+.hi-doc .hi-h:first-child { margin-top: 0; }
+
+/* Tarifs */
+.hi-price { position: absolute; width: 210px; background: #fff; border-radius: 16px; padding: 20px 20px 14px; box-shadow: 0 22px 46px rgba(26,37,53,.16); }
+.hi-price small { display: block; font-size: .75rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: #3A7A5A; }
+.hi-price b { display: block; font-family: "Playfair Display", serif; font-weight: 500; font-size: 2rem; color: #1A2535; margin: 6px 0 14px; }
+.hi-price.p1 { left: 0; top: 30px; transform: rotate(-3deg); }
+.hi-price.p2 { left: 26%; top: 110px; z-index: 2; outline: 3px solid #7EB89A; outline-offset: 4px; }
+.hi-price.p3 { right: 0; top: 190px; z-index: 3; transform: rotate(3deg); background: #1A2535; }
+.hi-price.p3 small { color: #A8D4BC; }
+.hi-price.p3 b { color: #F7F5F0; }
+
+/* Tablette et mobile */
+@media (max-width: 900px) {
+    #presta-hero.hero-split {
+        grid-template-columns: 1fr;
+        padding: 46px 22px 40px;
+        overflow: hidden;
+    }
+    .hero-split .hero-txt { position: relative; z-index: 1; min-width: 0; }
+    .hero-illu { display: none; }
+    #presta-hero.hero-split::after {
+        content: "";
+        position: absolute;
+        right: -70px;
+        top: 12px;
+        width: 240px;
+        height: 240px;
+        background: url("asset/favicon.svg") center / contain no-repeat;
+        opacity: .07;
+        pointer-events: none;
+    }
+    .hero-reperes {
+        display: flex;
+        gap: 8px;
+        list-style: none;
+        overflow-x: auto;
+        margin: 24px -22px 6px;
+        padding: 0 22px 6px;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+    }
+    .hero-reperes::-webkit-scrollbar { display: none; }
+    .hero-reperes li {
+        flex: none;
+        background: var(--ardoise);
+        color: #A8D4BC;
+        border-radius: 22px;
+        padding: 9px 15px;
+        font-size: .8rem;
+        white-space: nowrap;
+    }
+    .hero-reperes b { color: #F7F5F0; font-weight: 600; font-size: .95rem; margin-right: 3px; }
+}
+
+/* =============================================
+   ACCUEIL : LOGO ANIMÉ + VIGNETTES DE RÉALISATIONS (24/12/2026)
+   Le mockup d'ordinateur est retiré. Le labyrinthe finit dans ses vraies couleurs.
+   ============================================= */
+#home-hero .hero-visual {
+    flex-direction: column;
+    align-items: center;
+}
+#home-hero .hero-laby {
+    position: relative;
+    left: auto;
+    top: auto;
+    transform: none;
+    width: 360px;
+    max-width: 80%;
+    margin: 0 auto;
+}
+.hero-laby path { fill: var(--ardoise); }
+.hero-laby .coeur { fill: var(--vert-fonce); opacity: 1; }
+@keyframes laby-fond { to { fill: var(--ardoise); stroke-opacity: 0; } }
+@keyframes laby-coeur {
+    0% { fill: transparent; }
+    60% { fill: var(--vert-fonce); transform: scale(1.25); }
+    100% { fill: var(--vert-fonce); stroke-opacity: 0; transform: scale(1); opacity: 1; }
+}
+.hero-reals {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-top: 34px;
+    width: 100%;
+    max-width: 520px;
+    position: relative;
+    z-index: 1;
+}
+.hero-real {
+    background: #fff;
+    border: 1px solid var(--bordure);
+    border-radius: 14px;
+    overflow: hidden;
+    text-decoration: none;
+    box-shadow: 0 10px 26px rgba(26, 37, 53, .07);
+    display: flex;
+    flex-direction: column;
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+.hero-real:hover,
+.hero-real:focus-visible {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 34px rgba(26, 37, 53, .14);
+}
+.hero-real img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    object-position: top center;
+    background: var(--ivoire-mid);
+}
+.hero-real b {
+    font-family: "Playfair Display", serif;
+    font-weight: 500;
+    font-size: 1rem;
+    color: var(--ardoise);
+    padding: 10px 12px 0;
+}
+.hero-real small {
+    font-size: .72rem;
+    color: var(--texte-muted);
+    padding: 2px 12px 12px;
+}
+@media (max-width: 900px) {
+    #home-hero .hero-laby { width: 200px; }
+    .hero-reals {
+        display: flex;
+        overflow-x: auto;
+        gap: 12px;
+        margin: 26px -22px 0;
+        padding: 0 22px 8px;
+        max-width: none;
+        width: auto;
+        align-self: stretch;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+    }
+    .hero-reals::-webkit-scrollbar { display: none; }
+    .hero-real { flex: 0 0 62%; }
+}
